@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillTooltip AI"
+  short_description: "Create skill tooltips and detect stale localization values"
+  default_prompt: "Use $skilltooltipai to generate localized skill descriptions and audit displayed values and missing tokens."

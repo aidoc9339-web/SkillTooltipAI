@@ -1,0 +1,15 @@
+{
+  "name": "skilltooltipai",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "skilltooltipai": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

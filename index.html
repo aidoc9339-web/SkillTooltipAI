@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SkillTooltip AI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body style="--accent: #8ed0ff">
+    <header>
+      <nav>
+        <svg
+          width="35"
+          height="35"
+          viewBox="0 0 40 40"
+          stroke="var(--accent)"
+          fill="none"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+        >
+          <path d="M20 2 37 12v16L20 38 3 28V12Z" />
+          <path d="M10 13h20M10 20h17M10 27h10" />
+        </svg>
+        <b>SkillTooltip AI</b><span class="tag">1.0 / LOCAL</span
+        ><button class="right" id="lang"></button><button id="reset"></button
+        ><button id="open"></button><button class="primary" id="save"></button>
+      </nav>
+    </header>
+    <main>
+      <div class="line">
+        <h1 id="title"></h1>
+        <button id="undo" class="right"></button><button id="raw">JSON</button
+        ><button id="special" hidden></button><button id="report"></button>
+      </div>
+      <p id="msg" role="alert"></p>
+      <div class="stats" id="stats"></div>
+      <div class="grid">
+        <div>
+          <article>
+            <div class="line">
+              <h2 id="hero"></h2>
+              <span class="right tag" id="status"></span>
+            </div>
+            <div id="plot"></div>
+            <div id="slider"></div>
+            <p id="why" class="note"></p>
+          </article>
+          <article>
+            <div class="line">
+              <h2 id="results"></h2>
+              <button id="switch" class="right"></button>
+            </div>
+            <div id="list"></div>
+            <div class="line section">
+              <button id="prev">←</button><small id="page"></small
+              ><button id="next">→</button>
+            </div>
+          </article>
+        </div>
+        <div>
+          <article>
+            <div class="line">
+              <h2 id="settings"></h2>
+              <button class="right primary" id="apply"></button>
+            </div>
+            <select id="picker"></select>
+            <div class="line section" id="select">
+              <select id="row"></select
+              ><button id="plus">＋</button><button id="minus">−</button>
+            </div>
+            <div id="props"></div>
+            <p class="note" id="help"></p>
+          </article>
+          <article>
+            <h2 id="out"></h2>
+            <div class="line" id="downloads">
+              <select id="target"></select
+              ><button id="download">↓</button>
+            </div>
+            <details>
+              <summary id="view"></summary>
+              <pre id="log"></pre>
+            </details>
+          </article>
+        </div>
+      </div>
+      <dialog id="dialog">
+        <h2 id="heading"></h2>
+        <p class="note" id="hint"></p>
+        <textarea id="editor" rows="19" spellcheck="false"></textarea>
+        <p id="alert"></p>
+        <div class="line">
+          <button id="cancel"></button
+          ><button id="ok" class="right primary"></button>
+        </div>
+      </dialog>
+    </main>
+    <script src="core.js"></script>
+    <script src="demo.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

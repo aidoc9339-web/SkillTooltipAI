@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "maxWidth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[A-Za-z_][a-zA-Z0-9_-]{0,63}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "damage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "mana": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "cooldownMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": ["id", "name", "damage", "mana", "cooldownMs", "hits"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "locale": {
+            "enum": ["ko", "en", "ja", "zh"]
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "template": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "displayed": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": ["skill", "locale", "label", "template", "displayed"],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 3000
+    }
+  },
+  "required": ["version", "maxWidth", "skills", "translations"],
+  "additionalProperties": false
+}
